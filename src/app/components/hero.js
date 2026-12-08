@@ -142,10 +142,16 @@ const Hero = ({ styles, handleVideoPlay, setToggle }) => {
               </Slide>
 
               <Slide>
-                <button className={styles.learn_more_anamo} onClick={() => setToggle(true)}>
-                  Learn more about Anamo here
-                  <HiArrowLongRight className={styles.icon} />
-                </button>
+                <div className={styles.hero_actions}>
+                  <button className={styles.learn_more_anamo} onClick={() => setToggle(true)}>
+                    Learn more about Anamo here
+                    <HiArrowLongRight className={styles.icon} />
+                  </button>
+                  <Link href="/why-anamo" className={`${styles.learn_more_anamo} ${styles.filled}`}>
+                    What Makes Anamo Unique?
+                    <HiArrowLongRight className={styles.icon} />
+                  </Link>
+                </div>
               </Slide>
 
               <Slide>

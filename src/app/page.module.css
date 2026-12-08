@@ -188,6 +188,23 @@
   cursor: pointer;
 }
 
+.main .hero .inner .question .hero_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.main .hero .inner .question .learn_more_anamo.filled {
+  width: auto;
+  padding: 15px 20px;
+  white-space: nowrap;
+  background: #CC0001;
+}
+
+.main .hero .inner .question .learn_more_anamo.filled:hover {
+  background: #FF0000;
+}
+
 .main .hero .inner .question .learn_more_anamo:hover,
 .main .hero .inner .question .btns .link .button:hover {
   background: #CC0001;
@@ -627,13 +644,14 @@
 }
 
 .main .unique .inner .unique_cards {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
   gap: 10px;
 }
 
 .main .unique .inner .unique_cards .card {
-  width: 500px;
+  width: 100%;
   max-height: 255px;
   background: #1E1E1E;
   padding: 24px 16px;
@@ -1501,8 +1519,13 @@
 
 @media screen and (max-width: 1245px) {
   .main .unique .inner .unique_cards {
+    display: flex;
     flex-wrap: wrap;
     justify-content: space-evenly;
+  }
+
+  .main .unique .inner .unique_cards .card {
+    width: 500px;
   }
 
   .main .suite .inner .suite_img .img_container {
@@ -1822,9 +1845,14 @@
     font-size: 14px;
   }
 
-  .main .hero .inner .question .learn_more_anamo {
+  .main .hero .inner .question .learn_more_anamo,
+  .main .hero .inner .question .learn_more_anamo.filled {
     width: auto;
     font-size: 14px;
+  }
+
+  .main .hero .inner .question .hero_actions {
+    gap: 10px;
   }
 
   .learn_more {

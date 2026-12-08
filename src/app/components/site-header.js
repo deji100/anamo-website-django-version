@@ -12,6 +12,7 @@ const SiteHeader = () => {
         </Link>
         <nav className={styles.header_links} aria-label="Main">
           <Link href="/">Home</Link>
+          <Link href="/why-anamo">Why Anamo</Link>
           <Link href="/about">About</Link>
           <Link href="/contact">Contact</Link>
         </nav>

@@ -18,6 +18,9 @@ const Footer = ({ styles }) => {
                         <h4>Resources</h4>
                         <ul>
                             <li>
+                                <Link href="/why-anamo">What Makes Anamo Unique?</Link>
+                            </li>
+                            <li>
                                 <Link href="/about">About Anamo</Link>
                             </li>
                             <li>
