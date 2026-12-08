@@ -118,6 +118,27 @@
   -webkit-text-stroke: 0.3vw #ffffff18;
 }
 
+.main .hero .inner .question h1 .untyped {
+  opacity: 0;
+}
+
+.main .hero .inner .nav .nav_links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main .hero .inner .nav .nav_links a {
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color .2s ease-in-out;
+}
+
+.main .hero .inner .nav .nav_links a:hover {
+  color: #FF0000;
+}
+
 .main .hero .inner .question h2 {
   color: #fff;
   font-size: 30px;
@@ -338,6 +359,7 @@
   padding: 40px 20px;
 }
 
+.form .inner h1,
 .form .inner h2 {
   font-size: 24px;
   text-align: center;
@@ -1935,7 +1957,8 @@
     width: 90%;
   }  
 
-  .form .inner h2 {
+  .form .inner h1,
+.form .inner h2 {
     font-size: 18px;
   }  
 

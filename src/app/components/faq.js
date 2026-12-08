@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react";
+import Link from "next/link";
 import { FaPlusSquare } from "react-icons/fa";
 import SlideX from "../animations/slideX";
+import { faqs } from "./faq-data";
 
 const Faq = ({ question, answer, styles }) => {
     const [toggle, setToggle] = useState(false)
@@ -25,17 +27,19 @@ const FAQS = ({ styles }) => {
                         <h2>Frequently Asked Questions</h2>
                     </SlideX>
                     <SlideX>
-                        <p>{"Have suggestions to improve our content or services? Contact us, and we’ll do our best to accommodate!"}</p>
+                        <p>{"Have suggestions to improve our content or services? Contact us, and we’ll do our best to accommodate!"} <Link href="/contact" style={{ color: "#CC0001" }}>Contact Anamo</Link></p>
                     </SlideX>
                 </div>
                 <div className={styles.faqs_list}>
                     <div className={styles.faq_list}>
-                        <Faq question={"How Much Does Anamo Cost? / How do I get a Quote for Anamo?"} answer={"Contact Sales: Sales@Anamo.io / 949.629.3900"} styles={styles} />
-                        <Faq question={"Why would my company want to consider using Anamo CDM?"} answer={"Offering twice the capability at half the price seems to make sense to many"} styles={styles} />
+                        {faqs.slice(0, 2).map((faq) => (
+                            <Faq key={faq.question} question={faq.question} answer={faq.answer} styles={styles} />
+                        ))}
                     </div>
                     <div className={styles.faq_list}>
-                        <Faq question={"Does Anamo offer any Free Access to its CDM Platform?"} answer={"“Yes” Anamo offers limited Free-Trials and NFR Licensing to qualified Distributors & Partners."} styles={styles} />
-                        <Faq question={"Does Anamo offer any special purchasing discount?"} answer={"“Yes” Anamo does provide special discounts to Social, Military, Educational, Religious, Fraternal and Political organizations."} styles={styles} />
+                        {faqs.slice(2).map((faq) => (
+                            <Faq key={faq.question} question={faq.question} answer={faq.answer} styles={styles} />
+                        ))}
                     </div>
                 </div>
             </div>

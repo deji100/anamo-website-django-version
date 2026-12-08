@@ -8,7 +8,7 @@ const AnamoCDM = ({ styles }) => {
         <SlideX>
             <div className={styles.anamo_cdm}>
                 <div className={styles.inner}>
-                    <Image src={"/anamo-cdm.webp"} alt="Anamo CDM" width={1000} height={1000} />
+                    <Image src={"/anamo-cdm.webp"} alt="Anamo CDM" width={807} height={325} sizes="(max-width: 800px) 100vw, 70vw" />
                     <div className={styles.content}>
                         <div className={styles.content_inner}>
                             <h2>Anamo is a CDM cybersecurity platform providing Continuous Diagnostics and Mitigation.</h2>

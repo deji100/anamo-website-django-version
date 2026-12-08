@@ -1,26 +1,52 @@
-import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
 import "./globals.css";
+import JsonLd from "./components/jsonld";
+import { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, organizationSchema, websiteSchema, sharedOpenGraph } from "./lib/site";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+// Self-hosted at build time: no render-blocking request to fonts.googleapis.com.
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-montserrat",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
+
+const HOME_TITLE = "Anamo CDM: Continuous Diagnostics & Mitigation Cybersecurity";
 
 export const metadata = {
-  title: "Anamo",
-  description: "Anamo is a CDM cybersecurity platform providing Continuous Diagnostics and Mitigation.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: HOME_TITLE,
+    template: "%s | Anamo",
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    ...sharedOpenGraph,
+    url: "/",
+    title: HOME_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/anamo-hero-img.webp"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html lang="en" className={montserrat.variable}>
+      <body>
+        <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
         {children}
       </body>
     </html>

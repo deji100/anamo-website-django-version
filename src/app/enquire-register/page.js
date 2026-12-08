@@ -157,7 +157,7 @@ const Enquire = () => {
                 {/* <Hero styles={styles} handleVideoPlay={handleVideoPlay} setToggle={setToggle} /> */}
                 <div className={`${styles.form} ${styles.enquire}`}>
                     <div className={styles.inner}>
-                        <h2>Begin Your Journey with Anamo!</h2>
+                        <h1>Begin Your Journey with Anamo!</h1>
                         <form onSubmit={handleSubmit}>
                             <input type="text" placeholder="First Name" name="first_name" value={values.first_name} onChange={handleChange} required />
                             <input type="text" placeholder="Last Name" name="last_name" value={values.last_name} onChange={handleChange} required />

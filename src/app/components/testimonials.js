@@ -10,7 +10,7 @@ const TestCard = ({ styles, card, position }) => {
                 <h5>{card.author}</h5>
             </div>
             <div className={styles.img}>
-                <Image src={card?.img} alt="Customer Profile Pic" width={1000} height={1000} />
+                <Image src={card?.img} alt={`${card.author}, Anamo customer`} width={150} height={150} sizes="150px" />
             </div>
         </div>
     );

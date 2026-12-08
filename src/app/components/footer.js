@@ -18,7 +18,10 @@ const Footer = ({ styles }) => {
                         <h4>Resources</h4>
                         <ul>
                             <li>
-                                <a href="https://www.anamo.io/feeds">
+                                <Link href="/about">About Anamo</Link>
+                            </li>
+                            <li>
+                                <a href="https://anamo.io/feeds">
                                     Resource Hub <MdArrowOutward />
                                 </a>
                             </li>
@@ -33,6 +36,9 @@ const Footer = ({ styles }) => {
                         <h4>Contact</h4>
                         <ul>
                             <li>
+                                <Link href="/contact">Contact Us</Link>
+                            </li>
+                            <li>
                                 <a href="mailto:info@anamo.io"><MdOutlineEmail /> info@anamo.io</a>
                             </li>
                             <li>
@@ -46,7 +52,7 @@ const Footer = ({ styles }) => {
                 </div>
                 <div className={styles.bottom}>
                     <p>© {new Date().getFullYear()} Anamo, All Rights Reserved.</p>
-                    <Link href="https://www.anamo.io/feeds">Resource Hub</Link>
+                    <Link href="https://anamo.io/feeds">Resource Hub</Link>
                 </div>
             </div>
         </footer>

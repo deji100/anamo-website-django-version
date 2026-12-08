@@ -45,41 +45,67 @@ const AnimatedText = ({ styles, textArray }) => {
 };
 
 
+// The headline is always present in the server-rendered HTML so search engines and
+// screen readers get a real H1. The typewriter effect only reveals it visually.
+const HEADLINE = [
+  { text: "Are You Ready for Simply Superior Cybersecurity?" },
+  { br: true },
+  { text: "Get Anamo! It Delivers Enterprise " },
+  { text: "“CDM”", highlight: true },
+  { text: " Today!" },
+];
+const HEADLINE_LENGTH = HEADLINE.reduce((sum, part) => sum + (part.text ? part.text.length : 0), 0);
+
 const Hero = ({ styles, handleVideoPlay, setToggle }) => {
-  const textRef = useRef(null);
   const [index, setIndex] = useState(0);
 
-  const text = `Are You Ready for Simply Superior Cybersecurity? \nGet Anamo! It Delivers Enterprise “CDM” Today!`;
-
   useEffect(() => {
-    const textElement = textRef.current;
+    if (index >= HEADLINE_LENGTH) return;
 
-    if (!textElement || index >= text.length) return;
-
-    const currentText = text.slice(0, index + 1).replace(
-      "“CDM”",
-      `<span class="${styles.covered}">“CDM”</span>`
-    );
-
-    textElement.innerHTML = currentText.replace(/\n/g, "<br />");
+    // Visitors who ask for reduced motion get the full headline immediately.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIndex(HEADLINE_LENGTH);
+      return;
+    }
 
     const timer = setTimeout(() => setIndex((prev) => prev + 1), 50);
 
     return () => clearTimeout(timer);
-  }, [index, text]);
+  }, [index]);
+
+  let offset = 0;
+  const headline = HEADLINE.map((part, i) => {
+    if (part.br) return <br key={i} />;
+
+    const shown = Math.max(0, Math.min(part.text.length, index - offset));
+    offset += part.text.length;
+
+    return (
+      <span key={i} className={part.highlight ? styles.covered : undefined}>
+        {part.text.slice(0, shown)}
+        <span className={styles.untyped}>{part.text.slice(shown)}</span>
+      </span>
+    );
+  });
 
   return (
     <>
       <section className={styles.hero}>
         <div className={styles.inner}>
           <nav className={styles.nav}>
-            <Image
-              src={"/anamo-logo-img.webp"}
-              className={styles.logo}
-              alt="anamo-logo-image"
-              width={150}
-              height={20}
-            />
+            <Link href="/" aria-label="Anamo home">
+              <Image
+                src={"/anamo-logo-img.webp"}
+                className={styles.logo}
+                alt="Anamo logo"
+                width={150}
+                height={20}
+              />
+            </Link>
+            <div className={styles.nav_links}>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+            </div>
             {/* <Link href={"https://app.anamo.io/login/"} className={styles.link} target="_blank">
               Login
             </Link> */}
@@ -87,7 +113,7 @@ const Hero = ({ styles, handleVideoPlay, setToggle }) => {
           <div className={styles.question_container}>
             <div className={styles.question}>
               <SlideX>
-                <h1 ref={textRef}></h1>
+                <h1>{headline}</h1>
               </SlideX>
 
               <Slide>
@@ -131,9 +157,10 @@ const Hero = ({ styles, handleVideoPlay, setToggle }) => {
           <Image
             className={styles.img}
             src={"/anamo-hero-img.webp"}
-            alt="Anamo Hero Image"
-            width={10000}
-            height={10000}
+            alt=""
+            fill
+            sizes="100vw"
+            quality={70}
             priority
           />
         </div>

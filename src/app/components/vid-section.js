@@ -9,7 +9,7 @@ const Vid = ({ styles, vid, onClick }) => {
         <div className={styles.vid}>
             {/* <p></p> */}
             <div className={styles.image}>
-                <Image src={vid.img} alt="Video" width={1000} height={1000} />
+                <Image src={vid.img} alt={vid.title} width={400} height={200} sizes="400px" />
             </div>
             <div className={styles.icon_container} onClick={() => onClick(vid.link)}>
                 <FaPlay className={styles.icon} />

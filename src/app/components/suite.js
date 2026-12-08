@@ -47,7 +47,7 @@ const Suite = ({ styles }) => {
                             ))
                         }
                         <div className={styles.img_container}>
-                            <Image src={"/suite.webp"} alt="Suite Image" width={1000} height={1000} />
+                            <Image src={"/suite.webp"} alt="Anamo cybersecurity solution suite" width={1000} height={1000} sizes="(max-width: 700px) 90vw, 600px" />
                         </div>
                     </div>
                 </div>

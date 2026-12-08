@@ -1,0 +1,268 @@
+.header {
+  width: 100%;
+  border-bottom: 1px solid #ffffff26;
+}
+
+.header_inner {
+  width: 90%;
+  margin: 0 auto;
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.header_links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.header_links a {
+  white-space: nowrap;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: color .2s ease-in-out;
+}
+
+.header_links a:hover {
+  color: #FF0000;
+}
+
+.content {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 70px;
+  color: #fff;
+}
+
+.content h1 {
+  font-size: 44px;
+  line-height: 1.2;
+}
+
+.content h1 span {
+  color: #CC0001;
+}
+
+.lead {
+  margin-top: 24px;
+  font-size: 20px;
+  line-height: 1.7;
+  color: #ffffffd9;
+}
+
+.section {
+  margin-top: 60px;
+}
+
+.section h2 {
+  font-size: 26px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid #CC0001;
+  display: inline-block;
+}
+
+.section p {
+  margin-top: 18px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #ffffffc4;
+}
+
+.section ul {
+  margin-top: 18px;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #ffffffc4;
+}
+
+.section ul li strong {
+  color: #fff;
+}
+
+.section a,
+.lead a {
+  color: #FF3B3B;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cta {
+  margin-top: 30px;
+  display: inline-block;
+  padding: 15px 24px;
+  background: #CC0001;
+  color: #fff !important;
+  text-decoration: none !important;
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 10px;
+}
+
+.cta:hover {
+  background: #FF0000;
+}
+
+.contact_grid {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.details li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.details .label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ffffff9f;
+}
+
+.details a,
+.details span.value {
+  font-size: 19px;
+  color: #fff;
+}
+
+.details a:hover {
+  color: #FF0000;
+}
+
+.contact_form {
+  padding: 30px;
+  border: 2px solid #CC0001;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact_form h2 {
+  font-size: 22px;
+}
+
+.contact_form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #ffffffc4;
+}
+
+.contact_form input {
+  width: 100%;
+  padding: 14px 10px;
+  border: 1px solid #fff;
+  outline: none;
+  color: #000;
+  font-size: 16px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.contact_form input:focus-visible {
+  outline: 2px solid #FF3B3B;
+  outline-offset: 2px;
+}
+
+.contact_form button {
+  padding: 14px 20px;
+  background: #CC0001;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.contact_form button:hover {
+  background: #FF0000;
+}
+
+.contact_form button:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+
+.status_ok {
+  color: #4ade80;
+}
+
+.status_error {
+  color: #FF6B6B;
+}
+
+@media screen and (max-width: 800px) {
+  .content {
+    padding-top: 50px;
+  }
+
+  .content h1 {
+    font-size: 32px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .contact_grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  /* The logo already links home, so the Home link gives way on small screens. */
+  .header_links a:first-child {
+    display: none;
+  }
+
+  .header_links {
+    gap: 18px;
+  }
+}
+
+@media screen and (max-width: 450px) {
+  .header_inner img {
+    width: 110px;
+    height: auto;
+  }
+
+  .header_links {
+    gap: 14px;
+  }
+
+  .header_links a {
+    font-size: 14px;
+  }
+
+  .content h1 {
+    font-size: 26px;
+  }
+
+  .contact_form {
+    padding: 20px;
+  }
+}
