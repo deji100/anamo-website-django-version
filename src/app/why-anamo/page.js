@@ -79,7 +79,7 @@ const detectionMechanisms = [
   },
   {
     label: "AI and Zero-Day Identification.",
-    text: "According to Anamo's Automated Security Solutions, the platform leverages machine learning to spot novel threats, zero-day exploits, and active technical adversaries without waiting for known attack signatures.",
+    text: "Specifically, Anamo's Automated Security Solutions, platform leverages machine learning to spot novel threats, zero-day exploits, and active technical adversaries without waiting for known attack signatures. This action is achieved by correlating CVE exploits and UUID modifications.",
   },
 ];
 
